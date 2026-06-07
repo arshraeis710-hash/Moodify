@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moodify — AI Music Discovery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="logo-ring" aria-hidden="true"></div>
+            <span class="logo-text">Moodify</span>
+        </div>
+        <span class="header-tag">AI-Powered</span>
+    </header>
+
+    <main class="container">
+
+        <div class="hero">
+            <p class="hero-eyebrow">Music, tuned to your soul</p>
+            <h1 class="title">How are you <em>feeling</em><br>today?</h1>
+            <p class="hero-sub">Describe your mood — we'll find the perfect soundtrack.</p>
+        </div>
+
+        <div class="input-wrap">
+            <textarea id="inputText" placeholder="I feel like a warm Sunday morning, slow and golden…"></textarea>
+            <button onclick="getSongs()">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M7 1L9 5.5L14 6.27L10.5 9.64L11.39 14L7 11.77L2.61 14L3.5 9.64L0 6.27L5 5.5L7 1Z" fill="currentColor"/>
+                </svg>
+                Find My Songs
+            </button>
+        </div>
+
+        <div id="loader" class="loader hidden" aria-label="Loading"></div>
+
+        <div id="mood-container" class="mood-container hidden">
+            <span class="mood-eyebrow">Detected mood</span>
+            <h2 id="mood"></h2>
+        </div>
+
+        <section id="songs-section" class="songs-section hidden">
+            <h3 class="section-title">Recommended For You</h3>
+            <div id="songs" class="songs"></div>
+        </section>
+
+        <section id="favorites-section" class="songs-section hidden">
+            <h3 class="section-title">Your Favorites</h3>
+            <div id="favorites" class="songs"></div>
+        </section>
+
+        <section class="analytics-section">
+            <h3 class="section-title">Mood Journal</h3>
+            <div class="chart-wrap">
+                <canvas id="moodChart"></canvas>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Moodify &mdash; crafted with analog warmth &amp; AI intuition</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
